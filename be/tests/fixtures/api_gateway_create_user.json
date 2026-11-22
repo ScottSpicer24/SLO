@@ -15,6 +15,6 @@
     "requestId": "test-request-id",
     "stage": "test"
   },
-  "body": "{\"name\": \"Scott\", \"email\": \"scott@example.com\"}",
+  "body": "{\"name\": \"Scott\", \"email\": \"scott@example.com\", \"password\": \"My_secure_password123\"}",
   "isBase64Encoded": false
 }

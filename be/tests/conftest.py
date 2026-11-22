@@ -29,6 +29,16 @@ def dynamodb_client(monkeypatch):
         client = boto3.client("dynamodb", region_name="us-east-1")
         yield client
 
+@pytest.fixture
+def load_event():
+    """Return a loader for sample Lambda events stored in ``tests/fixtures``."""
+
+    def _load(filename: str) -> dict:
+        path = FIXTURES_DIR / filename
+        with path.open("r", encoding="utf-8") as handle:
+            return json.load(handle)
+
+    return _load
 
 @pytest.fixture
 def users_table(dynamodb_client, monkeypatch):
@@ -43,15 +53,3 @@ def users_table(dynamodb_client, monkeypatch):
     )
 
     yield dynamodb_client
-
-
-@pytest.fixture
-def load_event():
-    """Return a loader for sample Lambda events stored in ``tests/fixtures``."""
-
-    def _load(filename: str) -> dict:
-        path = FIXTURES_DIR / filename
-        with path.open("r", encoding="utf-8") as handle:
-            return json.load(handle)
-
-    return _load

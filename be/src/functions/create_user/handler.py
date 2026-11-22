@@ -5,6 +5,7 @@ Invoked by API Gateway for ``POST /users``.
 import json
 
 from shared.db.repos.user import create_user
+from shared.utils.passwords import validate_new_password
 
 
 def _response(status_code: int, body: dict) -> dict:
@@ -32,11 +33,16 @@ def handler(event=None, context=None):
 
         name = body.get("name")
         email = body.get("email")
+        pw = body.get("password")
 
-        if not name or not email:
-            return _response(400, {"error": "Missing required field(s): name, email"})
+        if not name or not email or not pw:
+            return _response(400, {"error": "Missing required field(s): name, email, password"})
 
-        user = create_user(name=name, email=email)
+        errors = validate_new_password(pw)
+        if errors:
+            return _response(400, {"error": errors})
+
+        user = create_user(name=name, email=email, password=pw)
         return _response(201, user.dict())
     except json.JSONDecodeError:
         return _response(400, {"error": "Invalid JSON body"})
