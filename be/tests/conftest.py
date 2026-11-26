@@ -17,6 +17,7 @@ from moto import mock_aws
 
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 TABLE_NAME = "users"
+EMAIL_INDEX_NAME = "email-index"
 
 
 @pytest.fixture
@@ -44,12 +45,35 @@ def load_event():
 def users_table(dynamodb_client, monkeypatch):
     """Create the ``users`` table and expose the underlying client."""
     monkeypatch.setenv("USERS_TABLE", TABLE_NAME)
+    monkeypatch.setenv("USERS_EMAIL_INDEX", EMAIL_INDEX_NAME)
 
     dynamodb_client.create_table(
         TableName=TABLE_NAME,
         KeySchema=[{"AttributeName": "user_id", "KeyType": "HASH"}],
-        AttributeDefinitions=[{"AttributeName": "user_id", "AttributeType": "S"}],
+        AttributeDefinitions=[
+            {"AttributeName": "user_id", "AttributeType": "S"},
+            {"AttributeName": "email", "AttributeType": "S"},
+        ],
+        GlobalSecondaryIndexes=[
+            {
+                "IndexName": EMAIL_INDEX_NAME,
+                "KeySchema": [{"AttributeName": "email", "KeyType": "HASH"}],
+                "Projection": {"ProjectionType": "ALL"},
+            },
+        ],
         BillingMode="PAY_PER_REQUEST",
     )
 
     yield dynamodb_client
+
+
+@pytest.fixture
+def seed_user(users_table):
+    """Create a known user in the mocked ``users`` table for login tests."""
+    from shared.db.repos.user import create_user
+
+    return create_user(
+        name="Scott",
+        email="scott@example.com",
+        password="My_secure_password123",
+    )

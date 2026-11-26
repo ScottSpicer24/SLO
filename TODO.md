@@ -10,17 +10,13 @@
 [x] Notes on how to create and scaffold BE tests.  
 @ Questions to answer.  
 [x] What API to start with? (start with finance as first full complete, maybe weight for trailblazing)
-[] How to do user management?  
 
 + BE Trailblazing   
-[] TDD for CRUD for first endpoint.  
-    [x] C test Fails  
-    [] R test Fails  
-    [] U test Fails  
-    [] D test Fails  
-    [] Test and Function are connected properly  
-    [x] C test Passes  
-    [] R test Passes  
-    [] U test Passes  
-    [] D test Passes  
+[x] C New user
+[X] Login
+
+[] Monthly spending log (payee, amount, category, necessity, notes)
+    [] C
+    [] R
+    [] U
 
