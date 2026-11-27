@@ -12,3 +12,10 @@ def get_users_email_index_name() -> str:
     Overridable via ``USERS_EMAIL_INDEX``.
     """
     return os.environ.get("USERS_EMAIL_INDEX", "email-index")
+
+
+def get_spending_audits_table_name() -> str:
+    """Return the name of the ``spending_audits`` table.
+    Overridable via ``SPENDING_AUDITS_TABLE``.
+    """
+    return os.environ.get("SPENDING_AUDITS_TABLE", "spending_audits")

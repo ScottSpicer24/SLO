@@ -1,0 +1,20 @@
+{
+  "resource": "/spending-audits",
+  "path": "/spending-audits",
+  "httpMethod": "POST",
+  "headers": {
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "queryStringParameters": null,
+  "pathParameters": null,
+  "requestContext": {
+    "resourcePath": "/spending-audits",
+    "httpMethod": "POST",
+    "path": "/spending-audits",
+    "requestId": "test-request-id",
+    "stage": "test"
+  },
+  "body": "{\"audit_id\": \"test-audit-1\", \"items\": [{\"payee\": \"Grocery Store\", \"amount\": 42.50, \"category\": \"Groceries\", \"necessary\": \"yes\", \"notes\": \"Weekly shop\"}, {\"payee\": \"XXXXX\", \"amount\": 999.99, \"category\": \"XXXXXX\", \"necessary\": \"XX\", \"notes\": \"TEST CHANGE\"}]}",
+  "isBase64Encoded": false
+}

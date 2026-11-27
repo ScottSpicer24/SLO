@@ -16,7 +16,7 @@
 [X] Login
 
 [] Monthly spending log (payee, amount, category, necessity, notes)
-    [] C
+    [X] C
     [] R
-    [] U
+    [X] U
 

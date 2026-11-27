@@ -18,6 +18,7 @@ from moto import mock_aws
 FIXTURES_DIR = Path(__file__).resolve().parent / "fixtures"
 TABLE_NAME = "users"
 EMAIL_INDEX_NAME = "email-index"
+SPENDING_AUDITS_TABLE_NAME = "spending_audits"
 
 
 @pytest.fixture
@@ -76,4 +77,39 @@ def seed_user(users_table):
         name="Scott",
         email="scott@example.com",
         password="My_secure_password123",
+    )
+
+
+@pytest.fixture
+def spending_audits_table(dynamodb_client, monkeypatch):
+    """Create the ``spending_audits`` table and expose the underlying client."""
+    monkeypatch.setenv("SPENDING_AUDITS_TABLE", SPENDING_AUDITS_TABLE_NAME)
+
+    dynamodb_client.create_table(
+        TableName=SPENDING_AUDITS_TABLE_NAME,
+        KeySchema=[
+            {"AttributeName": "user_id", "KeyType": "HASH"},
+            {"AttributeName": "audit_id", "KeyType": "RANGE"},
+        ],
+        AttributeDefinitions=[
+            {"AttributeName": "user_id", "AttributeType": "S"},
+            {"AttributeName": "audit_id", "AttributeType": "S"},
+        ],
+        BillingMode="PAY_PER_REQUEST",
+    )
+
+    yield dynamodb_client
+
+@pytest.fixture
+def seed_spending_audit(spending_audits_table):
+    """Create a known spending audit in the mocked ``spending_audits`` table for update tests."""
+    from shared.db.repos.spending_audit import create_spending_audit
+
+    return create_spending_audit(
+        user_id="test-user-1",
+        date="2026-11",
+        items=[
+            {"payee": "Grocery Store", "amount": 42.50, "category": "Groceries", "necessary": "yes", "notes": "Weekly shop"},
+            {"payee": "Coffee Shop", "amount": 5.75, "category": "Dining", "necessary": "no", "notes": "Latte"},
+        ],
     )
